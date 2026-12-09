@@ -1,1 +1,1 @@
-# Pointn d'entrée de l'application de gestion des étudiants 
+# Point d'entrée de l'application de gestion des étudiants
