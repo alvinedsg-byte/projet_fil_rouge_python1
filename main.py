@@ -16,3 +16,11 @@ if matricule == matricule_existant: #Compare deux valeurs: le resultat est vrai 
     print("Erreur : ce matricule est déjà utilisé.")
 else:
     print("Matricule valide.")
+#Enregistrement de l'étudiant si toutes les conditions sont remplies
+if age < 16:
+    print("Erreur : l'étudiant doit avoir au moins 16 ans.")
+elif matricule == matricule_existant: #veut dire sinon si (le matricule est déjà utilisé)
+    print("Erreur : ce matricule existe déjà.")
+else:
+    print("Étudiant enregistré avec succès.") 
+    
