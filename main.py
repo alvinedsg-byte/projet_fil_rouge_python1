@@ -24,15 +24,38 @@ elif matricule == matricule_existant: #veut dire sinon si (le matricule est déj
 #Resume formaté
 else:
     print("Étudiant enregistré avec succès.")
-    print() # c
+    print() # Ligne vide pour séparer les sections à l'affichage
+    print("=" * 40) # repete 40 fois le caractère "=" pour créer une ligne de séparation
+    print("   RÉSUMÉ DE L'ÉTUDIANT") #le titre du résumé
     print("=" * 40)
-    print("   RÉSUMÉ DE L'ÉTUDIANT")
+    print(f"Matricule : {matricule}") # crée une chaîne de caractères formatée avec le matricule de l'étudiant
+    print(f"Nom       : {nom.upper()}") # convertit le nom en majuscules
+    print(f"Prénom    : {prenom.capitalize()}") # met la première lettre du prénom en majuscule et le reste en minuscules   
+    print(f"Âge       : {age} ans") # crée une chaîne de caractères formatée avec l'âge de l'étudiant
+    print(f"Filière   : {filiere}") #crée une chaîne de caractères formatée avec la filière de l'étudiant
     print("=" * 40)
-    print(f"Matricule : {matricule}")
-    print(f"Nom       : {nom.upper()}")
-    print(f"Prénom    : {prenom.capitalize()}")
-    print(f"Âge       : {age} ans")
-    print(f"Filière   : {filiere}")
+#PARTIE2 
+# Partie 2 : menu interactif (provisoire)
+choix = ""
+while choix != "7": # tant que le choix n'est pas égal à "7", le menu continue de s'afficher
     print("=" * 40)
+    print(" GESTION DES ETUDIANTS")
+    print("=" * 40)
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("=" * 40)
+    choix = input("Votre choix : ")
+
+    if choix == "7": # si le choix est égal à "7", le programme affiche un message d'au revoir et quitte la boucle
+        print("Au revoir !")
+    elif choix in ["1", "2", "3", "4", "5", "6"]: # si le choix est dans la liste des options valides, le programme affiche un message indiquant que la fonctionnalité est à venir
+        print("Fonctionnalité à venir.")
+    else:
+        print("Choix invalide, réessayez.")
 
     
