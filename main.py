@@ -1,1 +1,12 @@
 # Point d'entrée de l'application de gestion des étudiants
+# Saisie des informations de l'étudiant
+matricule = input("Entrez votre matricule : ")
+nom = input("Entrez votre nom : ")
+prenom = input("Entrez votre prénom : ")
+age = int(input("Entrez votre âge : "))
+filiere = input("Entrez votre filière : ")
+#verification de l'âge de l'étudiant
+if age >= 16:
+    print("Âge valide.")
+else:
+    print("Erreur : l'étudiant doit avoir au moins 16 ans.")
