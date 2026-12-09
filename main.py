@@ -10,3 +10,9 @@ if age >= 16:
     print("Âge valide.")
 else:
     print("Erreur : l'étudiant doit avoir au moins 16 ans.")
+# vérification du matricule
+    matricule_existant = "ETU001"  # Exemple de matricule déjà existant
+if matricule == matricule_existant: #Compare deux valeurs: le resultat est vrai si elles sont égales(identiques), sinon faux
+    print("Erreur : ce matricule est déjà utilisé.")
+else:
+    print("Matricule valide.")
