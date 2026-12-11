@@ -57,5 +57,14 @@ while choix != "7": # tant que le choix n'est pas égal à "7", le menu continue
         print("Fonctionnalité à venir.")
     else:
         print("Choix invalide, réessayez.")
+#Création du dictionnaire pour stocker les informations des étudiants
+etudiant = {
+        "matricule": matricule, #a gauche des : se trouve la clé(le nom de l'information); à droite la variable que j'ai saisies
+        "nom": nom.upper(),
+        "prenom": prenom.capitalize(),
+        "age": age,
+        "filiere": filiere
+    }
+print(etudiant)
 
     
