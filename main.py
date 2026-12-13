@@ -59,12 +59,17 @@ while choix != "7": # tant que le choix n'est pas égal à "7", le menu continue
         print("Choix invalide, réessayez.")
 #Création du dictionnaire pour stocker les informations des étudiants
 etudiant = {
-        "matricule": matricule, #a gauche des : se trouve la clé(le nom de l'information); à droite la variable que j'ai saisies
+        "matricule": matricule, #a gauche des : se trouve la clé(le nom de l'information); à droite la variable que j'ai saisiess
         "nom": nom.upper(),
         "prenom": prenom.capitalize(),
         "age": age,
         "filiere": filiere
     }
 print(etudiant)
-
-    
+# Partie 4 : tuple des filières existantes
+filieres = ("GELO", "SRT", "DevWeb") #les filières sont stockées dans un tuple, qui est une structure de données immuable (on ne peut pas modifier les éléments après leur création) au contraire d'une liste. Au premier tour f="GELO", au deuxième tour f="SRT", au troisième tour f="DevWeb"
+# Affichage des filières et de leur nombre
+print("Filières disponibles :") 
+for f in filieres: #parcourir chaque élément du tuple filieres et l'afficher
+    print("-", f)
+print("Nombre de filières :", len(filieres))#len compte le nombre d'éléments dans le tuple filieres et l'affiche
