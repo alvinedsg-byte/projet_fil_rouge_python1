@@ -73,3 +73,38 @@ print("Filières disponibles :")
 for f in filieres: #parcourir chaque élément du tuple filieres et l'afficher
     print("-", f)
 print("Nombre de filières :", len(filieres))#len compte le nombre d'éléments dans le tuple filieres et l'affiche
+# Partie 5 : liste des étudiants
+# Q10 : liste vide
+etudiants = []
+# Q11a : ajouter plusieurs étudiants
+etudiants.extend([
+    {"matricule": "ETU001", "nom": "DIOP", "prenom": "Ali", "age": 20, "filiere": "GELO"},
+    {"matricule": "ETU002", "nom": "SARR", "prenom": "Fatou", "age": 19, "filiere": "SRT"},
+    {"matricule": "ETU003", "nom": "BA", "prenom": "Moussa", "age": 22, "filiere": "DevWeb"},
+])
+# Q11b : afficher la liste complète
+print("Liste des étudiants :")
+for e in etudiants:
+    print("-", e["matricule"], e["nom"], e["prenom"], e["age"], "ans,", e["filiere"])
+# Q11c : nombre total d'étudiants
+print("Nombre total d'étudiants :", len(etudiants))
+# Q11d : rechercher un étudiant par matricule
+recherche = input("Matricule à rechercher : ")
+trouve = False
+for e in etudiants:
+    if e["matricule"] == recherche:
+        print("Étudiant trouvé :", e)
+        trouve = True
+if not trouve:
+    print("Aucun étudiant avec ce matricule.")
+# Q11e : afficher un étudiant à partir de son indice
+print("Étudiant à l'indice 0 :", etudiants[0])
+# Q11f : vérifier si un étudiant appartient à la liste
+test = {"matricule": "ETU001", "nom": "DIOP", "prenom": "Ali", "age": 20, "filiere": "GELO"}
+print("Cet étudiant est dans la liste ?", test in etudiants)
+# Q11g : trier les étudiants selon un critère
+critere = "nom"  # essaie aussi "age", "matricule" ou "filiere"
+etudiants_tries = sorted(etudiants, key=lambda e: e[critere]) #crée une nouvelle liste triée des étudiants en fonction du critère choisi (nom, âge, matricule ou filière) en utilisant la fonction sorted() et une fonction lambda pour accéder à la valeur du critère dans chaque dictionnaire étudiant
+print("Étudiants triés par", critere, ":")
+for e in etudiants_tries: #crée une boucle for pour parcourir la liste triée et afficher les informations de chaque étudiant
+    print("-", e["matricule"], e["nom"], e["prenom"])
