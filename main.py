@@ -49,13 +49,26 @@ while choix != "7": # tant que le choix n'est pas égal à "7", le menu continue
     print("6. Afficher les statistiques")
     print("7. Quitter")
     print("=" * 40)
-    choix = input("Votre choix : ")
+    choix = input("Votre choix : ")# ===== Partie 6 : notes et moyenne =====
 
-    if choix == "7": # si le choix est égal à "7", le programme affiche un message d'au revoir et quitte la boucle
+# Q12a, b, c : saisie des 3 notes, vérifiées entre 0 et 20, dans un dictionnaire
+notes = {}
+for matiere in ["Python", "Mathématiques", "Anglais"]:
+    note = float(input(f"Note en {matiere} (0 à 20) : "))
+    while note < 0 or note > 20:
+        print("Erreur : la note doit être comprise entre 0 et 20.")
+        note = float(input(f"Note en {matiere} (0 à 20) : "))
+    notes[matiere] = note
+
+# Q12d : calcul de la moyenne
+moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
+print("Notes :", notes)
+print("Moyenne :", round(moyenne, 2))
+if choix == "7": # si le choix est égal à "7", le programme affiche un message d'au revoir et quitte la boucle
         print("Au revoir !")
-    elif choix in ["1", "2", "3", "4", "5", "6"]: # si le choix est dans la liste des options valides, le programme affiche un message indiquant que la fonctionnalité est à venir
+elif choix in ["1", "2", "3", "4", "5", "6"]: # si le choix est dans la liste des options valides, le programme affiche un message indiquant que la fonctionnalité est à venir
         print("Fonctionnalité à venir.")
-    else:
+else:
         print("Choix invalide, réessayez.")
 #Création du dictionnaire pour stocker les informations des étudiants
 etudiant = {
@@ -108,3 +121,16 @@ etudiants_tries = sorted(etudiants, key=lambda e: e[critere]) #crée une nouvell
 print("Étudiants triés par", critere, ":")
 for e in etudiants_tries: #crée une boucle for pour parcourir la liste triée et afficher les informations de chaque étudiant
     print("-", e["matricule"], e["nom"], e["prenom"])
+#Partie 6 : notes et moyenne
+# Q12a, b, c : saisie des 3 notes, vérifiées entre 0 et 20, dans un dictionnaire
+notes = {}
+for matiere in ["Python", "Mathématiques", "Anglais"]:
+    note = float(input(f"Note en {matiere} (0 à 20) : "))
+    while note < 0 or note > 20:
+        print("Erreur : la note doit être comprise entre 0 et 20.")
+        note = float(input(f"Note en {matiere} (0 à 20) : "))
+    notes[matiere] = note
+# Q12d : calcul de la moyenne
+moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
+print("Notes :", notes)
+print("Moyenne :", round(moyenne, 2))
