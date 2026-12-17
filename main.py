@@ -131,6 +131,6 @@ for matiere in ["Python", "Mathématiques", "Anglais"]:
         note = float(input(f"Note en {matiere} (0 à 20) : "))
     notes[matiere] = note
 # Q12d : calcul de la moyenne
-moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
+moyenne = sum(notes.values()) / len(notes)
 print("Notes :", notes)
 print("Moyenne :", round(moyenne, 2))
