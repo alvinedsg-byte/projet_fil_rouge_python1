@@ -134,3 +134,35 @@ for matiere in ["Python", "Mathématiques", "Anglais"]:
 moyenne = sum(notes.values()) / len(notes)
 print("Notes :", notes)
 print("Moyenne :", round(moyenne, 2))
+#Partie 7 : bulletin de notes
+matricule_bulletin = input("Matricule pour le bulletin : ")
+trouve = False
+for e in etudiants:
+    if e["matricule"] == matricule_bulletin:
+        trouve = True
+        if "notes" not in e:
+            print("Aucune note enregistrée pour cet étudiant.")
+        else:
+            moyenne = sum(e["notes"].values()) / len(e["notes"])
+            if moyenne >= 10:
+                decision = "ADMIS"
+            else:
+                decision = "AJOURNÉ"
+
+            print("=" * 34)
+            print("        BULLETIN DE NOTES")
+            print("=" * 34)
+            print("Matricule :", e["matricule"])
+            print("Nom       :", e["nom"])
+            print("Prénom    :", e["prenom"])
+            print()
+            print(f"{'Matières':<20}{'Notes':>8}")
+            print("-" * 34)
+            for matiere, note in e["notes"].items():
+                print(f"{matiere:<20}{note:>8}")
+            print("-" * 34)
+            print(f"{'Moyenne générale':<20}{moyenne:>8.2f}")
+            print("Décision :", decision)
+            print("=" * 34)
+if not trouve:
+    print("Aucun étudiant avec ce matricule.")
