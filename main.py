@@ -166,3 +166,36 @@ for e in etudiants:
             print("=" * 34)
 if not trouve:
     print("Aucun étudiant avec ce matricule.")
+#Partie 8 : statistiques de la classe =====
+moyennes = []
+admis = 0
+ajournes = 0
+for e in etudiants:
+    if "notes" in e:
+        m = sum(e["notes"].values()) / len(e["notes"])
+        moyennes.append((e, m)) #crée une liste de tuples contenant chaque étudiant et sa moyenne
+        if m >= 10:
+            admis += 1 #compte le nombre d'étudiants admis (moyenne supérieure ou égale à 10) et l'incrémente de 1 pour chaque étudiant admis
+        else:
+            ajournes += 1 #compte le nombre d'étudiants ajournés (moyenne inférieure à 10) et l'incrémente de 1 pour chaque étudiant ajourné
+
+print("=" * 34)
+print("STATISTIQUES DE LA CLASSE") #crée un titre pour la section des statistiques de la classe
+print("=" * 34)
+print("Nombre d'étudiants :", len(etudiants)) #affiche le nombre total d'étudiants dans la liste
+print("Étudiants évalués :", len(moyennes))
+print("Étudiants admis :", admis)
+print("Étudiants ajournés :", ajournes)
+
+if len(moyennes) > 0: #si la liste des moyennes n'est pas vide, le programme calcule et affiche la moyenne de la classe, la meilleure moyenne, la plus faible moyenne et les étudiants ayant une moyenne supérieure ou égale à 15
+    valeurs = [] #liste vide pour stocker les moyennes des étudiants
+    for e, m in moyennes: #parcourir chaque étudiant et sa moyenne dans la liste des moyennes
+        valeurs.append(m)
+    print(f"Moyenne de la classe : {sum(valeurs) / len(valeurs):.2f}")
+    print(f"Meilleure moyenne : {max(valeurs):.2f}")
+    print(f"Plus faible moyenne : {min(valeurs):.2f}")
+    print("Étudiants ayant une moyenne >= 15 :")
+    for e, m in moyennes:
+        if m >= 15:
+            print(f"- {e['prenom']} {e['nom']} : {m:.2f}") #affiche le prénom, le nom et la moyenne de chaque étudiant ayant une moyenne supérieure ou égale à 15
+print("=" * 34)
