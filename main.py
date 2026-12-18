@@ -166,7 +166,7 @@ for e in etudiants:
             print("=" * 34)
 if not trouve:
     print("Aucun étudiant avec ce matricule.")
-#Partie 8 : statistiques de la classe =====
+#Partie 8 : statistiques de la classe 
 moyennes = []
 admis = 0
 ajournes = 0
