@@ -365,3 +365,191 @@ while choix != "7": #tant que le choix n'est pas égal à "7", le menu continue 
         print("Au revoir !")
     else:
         print("Choix invalide, réessayez.")
+#Partie 10 
+
+#module menu.py
+def afficher_menu():
+    print("=" * 40)
+    print(" GESTION DES ETUDIANTS")
+    print("=" * 40)
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("=" * 40)
+
+#Module etudiant.py
+filieres = ("GELO", "SRT", "DevWeb")
+etudiants = [
+    {"matricule": "ETU101", "nom": "DIOP", "prenom": "Ali", "age": 20, "filiere": "GELO",
+     "notes": {"Python": 15, "Mathématiques": 12, "Anglais": 16}},
+    {"matricule": "ETU102", "nom": "SARR", "prenom": "Fatou", "age": 19, "filiere": "SRT",
+     "notes": {"Python": 17, "Mathématiques": 16, "Anglais": 18}},
+    {"matricule": "ETU103", "nom": "BA", "prenom": "Moussa", "age": 22, "filiere": "DevWeb",
+     "notes": {"Python": 8, "Mathématiques": 6, "Anglais": 9}},
+]
+def rechercher_etudiant(matricule):
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            return e
+    return None
+def ajouter_etudiant():
+    matricule = input("Entrez le matricule : ")
+    nom = input("Entrez le nom : ")
+    prenom = input("Entrez le prénom : ")
+    age = int(input("Entrez l'âge : "))
+    filiere = input("Entrez la filière : ")
+
+    if age < 16:
+        print("Erreur : l'étudiant doit avoir au moins 16 ans.")
+    elif rechercher_etudiant(matricule) is not None:
+        print("Erreur : ce matricule existe déjà.")
+    elif filiere not in filieres:
+        print("Erreur : filière inconnue. Choisissez parmi :", filieres)
+    else:
+        etudiant = {
+            "matricule": matricule,
+            "nom": nom.upper(),
+            "prenom": prenom.capitalize(),
+            "age": age,
+            "filiere": filiere
+        }
+        etudiants.append(etudiant)
+        print("Étudiant enregistré avec succès.")
+        print("=" * 40)
+        print("   RÉSUMÉ DE L'ÉTUDIANT")
+        print("=" * 40)
+        print(f"Matricule : {etudiant['matricule']}")
+        print(f"Nom       : {etudiant['nom']}")
+        print(f"Prénom    : {etudiant['prenom']}")
+        print(f"Âge       : {etudiant['age']} ans")
+        print(f"Filière   : {etudiant['filiere']}")
+        print("=" * 40)
+def afficher_etudiants():
+    critere = input("Trier par (matricule, nom, age, filiere) ou Entrée : ")
+    if critere in ["matricule", "nom", "age", "filiere"]:
+        liste = sorted(etudiants, key=lambda e: e[critere])
+    else:
+        liste = etudiants
+    print("Liste des étudiants :")
+    for e in liste:
+        print("-", e["matricule"], e["nom"], e["prenom"], e["age"], "ans,", e["filiere"])
+    print("Total :", len(liste))
+
+#Module notes.py
+# Q16 : fonction lambda pour la moyenne de trois notes
+moyenne_3_notes = lambda n1, n2, n3: (n1 + n2 + n3) / 3
+def saisir_notes(etudiant):
+    notes = {}
+    for matiere in ["Python", "Mathématiques", "Anglais"]:
+        note = float(input(f"Note en {matiere} (0 à 20) : "))
+        while note < 0 or note > 20:
+            print("Erreur : la note doit être comprise entre 0 et 20.")
+            note = float(input(f"Note en {matiere} (0 à 20) : "))
+        notes[matiere] = note
+    etudiant["notes"] = notes
+    print("Notes enregistrées.")
+def calculer_moyenne(etudiant):
+    return sum(etudiant["notes"].values()) / len(etudiant["notes"])
+def generer_bulletin(etudiant):
+    if "notes" not in etudiant:
+        print("Aucune note enregistrée pour cet étudiant.")
+        return
+    moyenne = calculer_moyenne(etudiant)
+    decision = "ADMIS" if moyenne >= 10 else "AJOURNÉ"
+    print("=" * 34)
+    print("        BULLETIN DE NOTES")
+    print("=" * 34)
+    print("Matricule :", etudiant["matricule"])
+    print("Nom       :", etudiant["nom"])
+    print("Prénom    :", etudiant["prenom"])
+    print()
+    print(f"{'Matières':<20}{'Notes':>8}")
+    print("-" * 34)
+    for matiere, note in etudiant["notes"].items():
+        print(f"{matiere:<20}{note:>8}")
+    print("-" * 34)
+    print(f"{'Moyenne générale':<20}{moyenne:>8.2f}")
+    print("Décision :", decision)
+    print("=" * 34)
+
+#Module statistiques.py
+from etudiants import etudiants
+from notes import calculer_moyenne
+def statistiques_classe():
+    moyennes = []
+    admis = 0
+    ajournes = 0
+    for e in etudiants:
+        if "notes" in e:
+            m = calculer_moyenne(e)
+            moyennes.append((e, m))
+            if m >= 10:
+                admis += 1
+            else:
+                ajournes += 1
+
+    print("=" * 34)
+    print("     STATISTIQUES DE LA CLASSE")
+    print("=" * 34)
+    print("Nombre d'étudiants :", len(etudiants))
+    print("Étudiants évalués :", len(moyennes))
+    print("Étudiants admis :", admis)
+    print("Étudiants ajournés :", ajournes)
+    if len(moyennes) > 0:
+        valeurs = [m for e, m in moyennes]
+        print(f"Moyenne de la classe : {sum(valeurs) / len(valeurs):.2f}")
+        print(f"Meilleure moyenne : {max(valeurs):.2f}")
+        print(f"Plus faible moyenne : {min(valeurs):.2f}")
+        print("Étudiants ayant une moyenne >= 15 :")
+        for e, m in moyennes:
+            if m >= 15:
+                print(f"- {e['prenom']} {e['nom']} : {m:.2f}")
+    print("=" * 34)
+
+#module main.py
+# Point d'entrée de l'application de gestion des étudiants
+from menu import afficher_menu
+from etudiants import ajouter_etudiant, afficher_etudiants, rechercher_etudiant
+from notes import saisir_notes, generer_bulletin, moyenne_3_notes
+from statistiques import statistiques_classe
+def main():
+    print("Test lambda (15, 12, 16) :", round(moyenne_3_notes(15, 12, 16), 2))
+    choix = ""
+    while choix != "7":
+        afficher_menu()
+        choix = input("Votre choix : ")
+
+        if choix == "1":
+            ajouter_etudiant()
+        elif choix == "2":
+            afficher_etudiants()
+        elif choix == "3":
+            e = rechercher_etudiant(input("Matricule à rechercher : "))
+            if e:
+                print("Étudiant trouvé :", e)
+            else:
+                print("Aucun étudiant avec ce matricule.")
+        elif choix == "4":
+            e = rechercher_etudiant(input("Matricule de l'étudiant : "))
+            if e:
+                saisir_notes(e)
+            else:
+                print("Aucun étudiant avec ce matricule.")
+        elif choix == "5":
+            e = rechercher_etudiant(input("Matricule de l'étudiant : "))
+            if e:
+                generer_bulletin(e)
+            else:
+                print("Aucun étudiant avec ce matricule.")
+        elif choix == "6":
+            statistiques_classe()
+        elif choix == "7":
+            print("Au revoir !")
+        else:
+            print("Choix invalide, réessayez.")
+if __name__ == "__main__":
+    main()
